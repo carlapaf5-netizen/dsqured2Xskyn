@@ -1,0 +1,59 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;1,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Anton", sans-serif;
+  --font-serif: "Playfair Display", serif;
+  --font-sans: "Inter", sans-serif;
+  
+  --color-brand-red: #D41D1D;
+  --color-brand-black: #0A0A0A;
+  --color-brand-silver: #C0C0C0;
+}
+
+@layer utilities {
+  .brand-glow {
+    text-shadow: 0 0 15px rgba(212, 29, 29, 0.4);
+  }
+  
+  .brand-pulse {
+    animation: brand-pulse 4s ease-in-out infinite;
+  }
+}
+
+@keyframes brand-pulse {
+  0%, 100% { opacity: 0.9; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.02); text-shadow: 0 0 25px rgba(212, 29, 29, 0.6); }
+}
+
+@layer base {
+  body {
+    @apply bg-brand-black text-white font-sans antialiased;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.silver-gradient {
+  background: linear-gradient(135deg, #e0e0e0 0%, #ffffff 25%, #8e8e8e 50%, #ffffff 75%, #e0e0e0 100%);
+  background-size: 400% 400%;
+  animation: silver-shine 10s ease infinite;
+}
+
+@keyframes silver-shine {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.text-stroke {
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.3);
+  color: transparent;
+}
