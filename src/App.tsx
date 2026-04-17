@@ -19,6 +19,7 @@ import { Product } from "./pages/Product";
 import { Ambassador } from "./pages/Ambassador";
 import { Experience } from "./pages/Experience";
 import { Manifesto } from "./pages/Manifesto";
+import { Newsletter } from "./components/Newsletter";
 
 // --- Main App ---
 
@@ -103,6 +104,8 @@ export default function App() {
             </Routes>
           </AnimatePresence>
         </main>
+
+        <Newsletter />
 
         {/* Footer */}
         <footer className="py-24 px-6 border-t border-white/10 bg-brand-black">
